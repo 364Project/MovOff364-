@@ -1,0 +1,32 @@
+/* MOVE 364 - style.css v62 (dipakai index, studio, video) */
+:root{--g:#0C3626;--au:#FFD700;--hi:#00E676;--rd:#E53935;--lt:#E8F5E9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--g);color:#222;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.head{background:var(--g);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:1000}
+.topRow{display:flex;align-items:center;gap:10px}.topRow h1{font-size:19px;line-height:1}.topRow p{font-size:11px;opacity:.8}
+.badge{background:var(--au);color:var(--g);font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;margin-left:auto}.badge.off{background:var(--rd);color:#fff}
+.page{display:none;padding:12px}.page.active{display:block}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;overflow:hidden;position:relative;z-index:1}
+.judul{font-weight:900;font-size:15px;margin-bottom:10px}.kecil{font-size:12px;color:#666;line-height:1.5;margin-top:6px}
+label{font-size:12px;font-weight:700;display:block;margin-top:10px;margin-bottom:4px}
+input:not([type=checkbox]):not([type=range]):not([type=file]),select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:14px}
+input[type=range]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+button{font-family:inherit;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid var(--au);outline-offset:1px}button:disabled{opacity:.5}
+.btn,.btn2,.btnGold,.btnRed{border:0;padding:12px;border-radius:12px;font-weight:900;font-size:14px}
+.btn{background:var(--g);color:#fff}.btn2{background:var(--lt);color:var(--g);font-weight:800;font-size:13px}.btnGold{background:var(--au);color:var(--g)}.btnRed{background:var(--rd);color:#fff}
+.modeBtn{background:#eee;border:0;padding:11px;border-radius:20px;font-weight:800}.modeBtn.on{background:var(--g);color:#fff}.modeBtn img{vertical-align:middle}
+#map{height:300px;width:100%;border-radius:14px;position:relative;z-index:0;overflow:hidden}
+.hud{display:flex;justify-content:space-between;text-align:center;margin-top:10px;background:var(--g);color:#fff;border-radius:12px;padding:10px}.hud b{font-size:20px;display:block}.hud span{font-size:10px;opacity:.8}
+.speedBox{text-align:center;background:var(--lt);border-radius:12px;padding:10px;margin-top:10px}.speedBox b{font-size:32px}
+.navBottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:1000;padding-bottom:env(safe-area-inset-bottom)}
+.navBottom button{flex:1;background:none;border:0;padding:14px 2px;font-size:12px;font-weight:800;color:#666}.navBottom button.on{color:var(--g)}
+canvas{width:100%;height:auto;border-radius:12px;background:#111}video{width:100%;border-radius:12px;background:#111}
+.layer,.ovLayer{user-select:none;-webkit-user-select:none}
+.chip{display:inline-block;background:#eee;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;margin:2px}.chip.on{background:var(--g);color:#fff}
+.bar{height:10px;background:#ddd;border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--hi);transition:width .2s}
+.item{background:var(--lt);border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px}.item .act button{margin:6px 4px 0 0;padding:6px 10px;min-height:36px;border:0;border-radius:8px;background:#fff;font-weight:700}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:2000;align-items:center;justify-content:center;padding:16px}#modal.on{display:flex}
+.box{background:#fff;border-radius:16px;padding:14px;width:100%;max-width:480px;max-height:90vh;overflow:auto}#mapRute{height:300px;border-radius:12px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 16px;border-radius:20px;z-index:3000;font-size:13px;max-width:90%;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
