@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0C3626"><link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icon.png">
+<title>MOVE OFFLINE 364 – Pelacak Lari, Jalan & Sepeda Tanpa Internet</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css?v=62"></head><body>
+<div class="head"><div class="topRow"><img src="assets/icon.png" width="44" height="44" alt=""><div><h1>MOVE OFFLINE 364</h1><p>Gerak tanpa internet</p></div><span class="badge" id="net">Online</span></div></div>
+
+<div class="page active" id="pageBeranda">
+<div class="card"><div class="judul">Profil</div><div class="row"><div><label for="inUsername">Username</label><input id="inUsername" placeholder="Nama kamu" autocomplete="username"></div><div><label for="inBerat">Berat badan (kg)</label><input id="inBerat" type="number" inputmode="numeric" value="65" min="30" max="200"></div></div></div>
+
+<div class="card"><div class="judul">Unduh peta offline</div>
+<div class="row"><input id="inCari" placeholder="Cari tempat…"><button class="btn2" id="btnCari">Cari</button></div>
+<div class="row" style="margin-top:8px"><button class="btn2" id="btnPick">Pilih area</button><button class="btn2" id="btnLokasi">Lokasi saya</button><button class="btn2" id="btnHapusArea">Hapus</button></div>
+<label for="sliderRadius">Radius: <b id="txtRadius">2 km</b></label><input type="range" id="sliderRadius" min="1" max="10" value="2">
+<p class="kecil" id="txtPick">Belum dipilih. Tap peta saat mode "Pilih area" aktif.</p>
+<div class="row" style="margin-top:8px"><button class="btn" id="btnSimpan">Simpan peta</button><button class="btn2" id="btnBersih">Bersihkan peta</button></div>
+<div class="bar"><i id="bar"></i></div><p class="kecil" id="statusPeta">Peta offline: belum disimpan.</p></div>
+
+<div class="card"><div class="judul">Peta live</div><div id="map"></div>
+<div class="hud"><div><b id="hJarak">0.00</b><span>KM</span></div><div><b id="hWaktu">00:00</b><span>WAKTU</span></div><div><b id="hKalori">0</b><span>KALORI</span></div></div>
+<div class="speedBox"><span class="kecil">Kecepatan saat ini</span><br><b id="hSpeed">0.0</b> km/jam<br><span class="kecil" id="hPace">Pace -</span></div>
+<div class="row" style="margin-top:10px"><button class="btn2" id="btnTandai">Tandai KM</button><button class="btn2" id="btnPusat">Pusatkan</button></div>
+<p class="kecil" id="statusGPS">GPS: mencari lokasi…</p></div>
+
+<div class="card"><div class="judul">Mode & mulai</div>
+<div class="row"><button class="modeBtn on" data-m="lari"><img src="assets/lari.png" width="22" alt=""> Lari</button><button class="modeBtn" data-m="jalan"><img src="assets/jalan.png" width="22" alt=""> Jalan</button><button class="modeBtn" data-m="sepeda"><img src="assets/sepeda.png" width="22" alt=""> Sepeda</button></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="btnMulai">▶ MULAI</button><button class="btnRed" id="btnStop" style="display:none">■ STOP</button></div>
+<div class="row" style="margin-top:8px"><button class="btnGold" id="btnVideo">Rekam video</button></div>
+<p class="kecil">Stop = otomatis masuk Riwayat. Aktivitas yang belum disimpan bisa dilanjutkan jika aplikasi tertutup.</p></div>
+</div>
+
+<div class="page" id="pageRiwayat">
+<div class="card"><div class="judul">Login</div><label for="loginUsername">Username</label><input id="loginUsername" autocomplete="username"><label for="loginPIN">PIN 4 angka</label><input id="loginPIN" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password">
+<div class="row" style="margin-top:10px"><button class="btn" id="btnLogin">Login / daftar</button><button class="btn2" id="btnLogout">Keluar</button></div><p class="kecil" id="statusLogin">Belum login. PIN tersimpan terenkripsi (hash) hanya di perangkat ini.</p></div>
+<div class="card"><div class="judul">Riwayat aktivitas</div><div id="stat"></div><div id="listRiwayat">Belum ada riwayat.</div>
+<div class="row" style="margin-top:10px"><label class="btn2" style="margin:0;text-align:center">Import GPX<input type="file" id="fileGPX" accept=".gpx" hidden></label><button class="btnRed" id="btnHapusSemua">Hapus semua</button></div></div>
+</div>
+
+<div id="modal"><div class="box" id="modalBody"></div></div>
+<div class="navBottom"><button class="on" data-p="pageBeranda">🏠 Beranda</button><button data-p="pageRiwayat">📊 Riwayat</button><button onclick="location.href='studio.html'">📷 Studio Foto</button><button onclick="location.href='video.html'">🎥 Video</button></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=60"></script>
+</body></html>
