@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVE NIX 364</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:#063d2a;color:#10231a;padding-bottom:86px}
+header{display:flex;align-items:center;gap:12px;padding:16px;color:#fff}
+.logo{width:52px;height:52px;background:#000;color:#fff;font-weight:900;font-size:24px;display:grid;place-items:center;border-radius:6px;line-height:.85;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:2px 0 0;opacity:.9;font-size:14px}
+.badge{margin-left:auto;background:#ffd400;color:#111;font-weight:800;padding:7px 14px;border-radius:99px;font-size:14px}
+main{padding:0 14px;display:grid;gap:14px;max-width:760px;margin:auto}
+.card{background:#fff;border-radius:18px;padding:18px}
+.card h2{margin:0 0 14px;font-size:20px}
+.btn{width:100%;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;background:#e2f1e5;color:#063d2a}
+.btn.primary{background:#064e33;color:#fff}
+.btn.yellow{background:#ffd400;color:#111}
+.btn.red{background:#e53935;color:#fff}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#e2f1e5;border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:28px;display:block}
+.stat span{font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.75}
+.status{font-size:14px;opacity:.85;margin-top:10px;word-break:break-word}
+#log{background:#0b1f16;color:#b7ffce;border-radius:14px;padding:14px;height:260px;overflow:auto;font:12px/1.5 monospace;white-space:pre-wrap;word-break:break-all}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 4px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 14px #0003;text-align:center;font-size:12px}
+nav a{color:#234;text-decoration:none}
+nav a.on{color:#064e33;font-weight:900;background:#e2f1e5;border-radius:10px;padding:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">36<br>4</div>
+  <div><h1>MOVE NIX 364</h1><p>Scan & sinkron jam Nix</p></div>
+  <div class="badge" id="badge">Offline</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Jam Nix</h2>
+    <button class="btn primary" id="btnConnect">⌚ Connect Jam</button>
+    <div class="status" id="status">Belum connect. Pastikan Bluetooth nyala dan OnWear ditutup dulu.</div>
+  </section>
+
+  <section class="card">
+    <h2>Data hari ini</h2>
+    <div class="grid">
+      <div class="stat"><b id="steps">-</b><span>Langkah</span></div>
+      <div class="stat"><b id="hr">-</b><span>HR bpm</span></div>
+      <div class="stat"><b id="spo2">-</b><span>SpO2 %</span></div>
+      <div class="stat"><b id="stress">-</b><span>Stres</span></div>
+      <div class="stat"><b id="sleep">-</b><span>Tidur</span></div>
+      <div class="stat"><b id="battery">-</b><span>Baterai %</span></div>
+    </div>
+    <div style="height:10px"></div>
+    <button class="btn" id="btnData" disabled>Ambil Data</button>
+  </section>
+
+  <section class="card">
+    <h2>Riwayat & GPX</h2>
+    <button class="btn primary" id="btnScan" disabled>Scan Riwayat + Buru GPX</button>
+    <div style="height:10px"></div>
+    <div class="row">
+      <button class="btn yellow" id="btnSave" disabled>Simpan ke Riwayat</button>
+      <button class="btn" id="btnGpx" disabled>Download GPX</button>
+    </div>
+    <div class="status" id="scanStatus">Belum scan. Bikin dulu 1 aktivitas outdoor di jam, simpan, baru scan.</div>
+  </section>
+
+  <section class="card">
+    <h2>Log</h2>
+    <div id="log">Siap v1 nix.html
+</div>
+    <div style="height:10px"></div>
+    <div class="row">
+      <button class="btn" id="btnCopy">Copy Log</button>
+      <button class="btn red" id="btnClear">Bersihkan</button>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <a href="index.html">🏠<br>Beranda</a>
+  <a href="index.html">📊<br>Riwayat</a>
+  <a class="on" href="nix.html">⌚<br>Nix</a>
+  <a href="index.html">📷<br>Studio Foto</a>
+  <a href="index.html">🎥<br>Video</a>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const logEl=$('log');
+let device,server,writeChar,notifyChar,points=[],rawChunks=[];
+const SERVICES=[0xfff0,0xffe0,0xff00,0x1800,0x1801,0x180a,0x180d,0x180f,0x1814,
+ '0000fff0-0000-1000-8000-00805f9b34fb','6e400001-b5a3-f393-e0a9-e50e24dcca9e'];
+function log(s){logEl.textContent+=s+"\n";logEl.scrollTop=logEl.scrollHeight}
+function hex(b){return [...b].map(x=>x.toString(16).padStart(2,'0')).join(' ')}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+$('btnConnect').onclick=async()=>{
+ try{
+  if(!navigator.bluetooth) throw Error('Browser ini tidak mendukung Web Bluetooth. Pakai Chrome Android.');
+  log('Mencari jam...');
+  device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SERVICES});
+  log('Ketemu: '+(device.name||'(tanpa nama)'));
+  device.addEventListener('gattserverdisconnected',()=>{ $('badge').textContent='Offline'; log('Jam terputus.'); });
+  server=await device.gatt.connect();
+  $('badge').textContent='Online';
+  $('status').textContent='Connect ke '+(device.name||'jam Nix');
+  for(const s of SERVICES){
+    try{
+      const svc=await server.getPrimaryService(s);
+      const chars=await svc.getCharacteristics();
+      for(const c of chars){
+        log('Service '+s+' char '+c.uuid+' write='+!!(c.properties.write||c.properties.writeWithoutResponse)+' notify='+!!c.properties.notify);
+        if(!writeChar&&(c.properties.write||c.properties.writeWithoutResponse)) writeChar=c;
+        if(c.properties.notify){ notifyChar=c; await c.startNotifications(); c.addEventListener('characteristicvaluechanged',onData); }
+      }
+    }catch(e){}
+  }
+  if(!writeChar) log('PERINGATAN: characteristic tulis tidak ketemu, kirim log ini ke saya.');
+  $('btnData').disabled=$('btnScan').disabled=!writeChar;
+ }catch(e){ log('ERROR: '+e.message); }
+};
+
+function onData(ev){
+  const b=new Uint8Array(ev.target.value.buffer);
+  rawChunks.push(b);
+  log('<< ['+b[0]+' '+b[1]+'] len='+b.length+' '+hex(b.slice(0,32))+(b.length>32?' ...':''));
+  huntCoords(b);
+}
+function huntCoords(b){
+  const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+  for(let i=0;i+8<=b.length;i++){
+    // pola int32 lat/lon x1e7, daerah Indonesia
+    const a=dv.getInt32(i,true), c=dv.getInt32(i+4,true);
+    const lat=a/1e7, lon=c/1e7;
+    if(lat>-11&&lat<6&&lon>95&&lon<141){ addPoint(lat,lon); continue; }
+    const lat2=c/1e7, lon2=a/1e7;
+    if(lat2>-11&&lat2<6&&lon2>95&&lon2<141) addPoint(lat2,lon2);
+    // pola float32
+    const f1=dv.getFloat32(i,true), f2=dv.getFloat32(i+4,true);
+    if(f1>-11&&f1<6&&f2>95&&f2<141) addPoint(f1,f2);
+  }
+}
+function addPoint(lat,lon){
+  const last=points[points.length-1];
+  if(last&&Math.abs(last.lat-lat)<1e-7&&Math.abs(last.lon-lon)<1e-7) return;
+  points.push({lat,lon,time:new Date().toISOString()});
+  log('📍 KOORDINAT: '+lat.toFixed(7)+', '+lon.toFixed(7)+' (total '+points.length+')');
+  $('btnSave').disabled=$('btnGpx').disabled=false;
+  $('scanStatus').textContent='Ketemu '+points.length+' titik GPX.';
+}
+async function sendBG(a,b){
+  if(!writeChar) return;
+  log('>> BG '+a+' '+b);
+  const data=new Uint8Array([a,b]);
+  if(writeChar.properties.writeWithoutResponse) await writeChar.writeValueWithoutResponse(data);
+  else await writeChar.writeValue(data);
+  await sleep(900);
+}
+$('btnData').onclick=async()=>{ log('=== AMBIL DATA ==='); await sendBG(1,2); await sendBG(1,3); log('Data diambil.'); };
+$('btnScan').onclick=async()=>{
+  points=[]; rawChunks=[];
+  log('=== SCAN RIWAYAT + GPX MULAI ===');
+  for(const [a,b] of [[2,1],[1,4],[3,1],[3,2],[3,3],[4,1],[4,2],[4,3],[2,2]]) await sendBG(a,b);
+  log('=== SCAN SELESAI, titik GPX: '+points.length+' ===');
+  if(!points.length) $('scanStatus').textContent='Belum ketemu koordinat. Copy log-nya, kirim ke saya buat dibedah.';
+};
+function makeGPX(){
+  const pts=points.map(p=>`    <trkpt lat="${p.lat}" lon="${p.lon}"><time>${p.time}</time></trkpt>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="MOVE NIX 364" xmlns="http://www.topografix.com/GPX/1/1">\n <trk><name>Aktivitas Nix</name><trkseg>\n${pts}\n </trkseg></trk>\n</gpx>`;
+}
+$('btnGpx').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([makeGPX()],{type:'application/gpx+xml'}));
+  a.download='nix-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.gpx'; a.click();
+};
+$('btnSave').onclick=()=>{
+  const act={id:Date.now(),source:'nix',type:'jalan',date:new Date().toISOString(),
+    points:points.map(p=>[p.lat,p.lon]),gpx:makeGPX()};
+  // deteksi kunci Riwayat yang sudah ada di localStorage
+  let savedKey=null;
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    try{ const v=JSON.parse(localStorage.getItem(k));
+      if(Array.isArray(v)){ v.push(act); localStorage.setItem(k,JSON.stringify(v)); savedKey=k; break; }
+    }catch(e){}
+  }
+  if(!savedKey){ localStorage.setItem('move364_nix_activities',JSON.stringify([act])); savedKey='move364_nix_activities'; }
+  log('Tersimpan ke localStorage kunci: '+savedKey);
+  $('scanStatus').textContent='Tersimpan. Cek tab Riwayat, kalau belum muncul pakai Download GPX lalu Import GPX.';
+};
+$('btnCopy').onclick=()=>navigator.clipboard.writeText(logEl.textContent);
+$('btnClear').onclick=()=>logEl.textContent='';
+</script>
+</body>
+</html>
