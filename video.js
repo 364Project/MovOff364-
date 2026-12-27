@@ -58,7 +58,11 @@ function hud(g){
   const n=new Date();txt(g,liveDist.toFixed(1)+' KM',R_,H*.915,'800 66px Arial','#fff','right');
   txt(g,n.getFullYear()+'/'+P2(n.getMonth()+1)+'/'+P2(n.getDate())+' '+P2(n.getHours())+':'+P2(n.getMinutes())+':'+P2(n.getSeconds()),R_,H*.955,'700 28px Arial',gold,'right');g.restore()}
 function liveBg(g){
-  if(cam&&cam.videoWidth){const vw=cam.videoWidth,vh=cam.videoHeight,s=Math.max(W/vw,H/vh)*(stab?1.15:1);tilt+=(tiltT-tilt)*.35;g.save();g.translate(W/2,H/2);if(stab)g.rotate(-tilt);g.drawImage(cam,-vw*s/2,-vh*s/2,vw*s,vh*s);g.restore()}
+    if(cam&&cam.videoWidth){const vw=cam.videoWidth,vh=cam.videoHeight,s=Math.max(W/vw,H/vh)*(stab?1.15:1);tilt+=(tiltT-tilt)*.35;g.save();g.translate(W/2,H/2);
+if(true)g.scale(-1,1);
+if(stab)g.rotate(front?tilt:-tilt);
+g.drawImage(cam,-vw*s/2,-vh*s/2,vw*s,vh*s);
+g.restore()}
   else{txt(g,'Tekan "Mulai kamera" atau upload video',W/2,H/2,'700 24px Arial')}}
 function overlay(g){
   const small=rec;box={};
